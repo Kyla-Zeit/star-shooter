@@ -21,9 +21,9 @@ namespace StarShooter
             {
                 foreach(Control j in this.Controls)
                 {
-                    if(i is PictureBox && i.Tag=="bullet")
+                    if(i is PictureBox && (string)i.Tag == "bullet")
                     {
-                        if(j is PictureBox && j.Tag=="enemy")
+                        if(j is PictureBox && (string)j.Tag == "enemy")
                         {
                             if(i.Bounds.IntersectsWith(j.Bounds)) 
                             {
@@ -42,7 +42,7 @@ namespace StarShooter
         {
             foreach(Control i in this.Controls)
             {
-                if (i is PictureBox && i.Tag=="stars")
+                if (i is PictureBox && (string)i.Tag == "stars")
                 {
                     i.Top += 10; //Move stars from top to bottom
                     if(i.Top>400)
@@ -69,9 +69,9 @@ namespace StarShooter
 
         void Bullet_Movement() //Method for bullet movement
         {
-            foreach(Control x in this.Controls)
+            foreach(Control x in this.Controls.Cast<Control>().ToList())
             {
-                if (x is PictureBox && x.Tag =="bullet") //Tag bullet from the Add_Bullet method then move bullet from bottom to top
+                if (x is PictureBox && (string)x.Tag == "bullet") //Tag bullet from the Add_Bullet method then move bullet from bottom to top
                 {
                     x.Top -= 10;
                     if(x.Top<60) //If bullet location is less than 100 then remove the bullet. 
